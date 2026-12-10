@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# built report artifacts
+latex/*.aux
+latex/*.log
+latex/*.toc
+latex/*.out
+latex/*.bbl
+latex/*.blg
+latex/*.bcf
+latex/*.run.xml
+latex/*.nav
+latex/*.snm
+latex/*.pdf

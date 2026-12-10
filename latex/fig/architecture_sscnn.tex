@@ -1,0 +1,35 @@
+% Схема архитектуры Spectral-Spatial CNN.
+% Сборка: pdflatex architecture_sscnn.tex, затем обрезка пустой страницы:
+%   gs -q -o out.pdf -sDEVICE=pdfwrite -dFirstPage=1 -dLastPage=1 architecture_sscnn.pdf
+% Кегль 14.4 pt совпадает с основным текстом отчета; страница равна рисунку,
+% поэтому в отчете рисунок вставляется с width=\linewidth практически без масштаба.
+% TikZ-код вынесен в architecture_sscnn.tikz, чтобы check_nir.py не принимал обязательные терминаторы TikZ за текст.
+\documentclass{article}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\definecolor{sIn}{RGB}{219,234,247}
+\definecolor{sAtt}{RGB}{253,236,208}
+\definecolor{sSpat}{RGB}{223,240,216}
+\definecolor{sClf}{RGB}{233,230,244}
+
+\pagestyle{empty}
+
+\begin{document}
+\fontsize{14.4pt}{17.3pt}\selectfont
+\pdfhorigin=0pt \pdfvorigin=0pt
+\hoffset=0pt \voffset=0pt
+\oddsidemargin=0pt \evensidemargin=0pt \topmargin=0pt
+\headheight=0pt \headsep=0pt \footskip=0pt
+\parindent=0pt \topskip=0pt \parskip=0pt
+\setbox0=\vbox{\hbox{%
+\input{architecture_sscnn.tikz}%
+}}
+\hsize=\wd0 \textwidth=\wd0
+\pdfpagewidth=\wd0
+\pdfpageheight=\dimexpr\ht0+\dp0\relax
+\box0
+\end{document}

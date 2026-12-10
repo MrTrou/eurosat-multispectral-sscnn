@@ -1,0 +1,232 @@
+\documentclass[10pt,aspectratio=43]{beamer}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{xspace}
+
+% Кафедральная тема ИСКМ: строго белый фон, без цветных полос и эффектов
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+% Нумерация слайдов N/total (на титульном слайде номер не отображается)
+\setbeamertemplate{footline}{%
+    \ifnum\insertframenumber=1\else%
+        \hfill\footnotesize\insertframenumber/\inserttotalframenumber\hspace*{1.2em}\vspace*{0.8em}%
+    \fi%
+}
+
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{title}{fg=black}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{title}{series=\bfseries,size=\large}
+
+\graphicspath{{fig/}}
+
+% Все числа слайдов генерируются из code/results/metrics.json
+\input{Generated.tex}
+
+\begin{document}
+
+% Слайд 1: Титульный (стандарт кафедры ИСКМ ВолГУ)
+\begin{frame}[plain]
+    \begin{center}
+        \footnotesize
+        Федеральное государственное автономное образовательное учреждение\\
+        высшего образования\\
+        <<Волгоградский государственный университет>>\\
+        институт Математики и информационных технологий\\
+        кафедра Информационных систем и компьютерного моделирования
+    \end{center}
+
+    \vfill
+
+    \begin{center}
+        {\large\bfseries Разработка и исследование методов интеллектуальной обработки мультиспектральных космических снимков}\\[1.5em]
+        {\normalsize Котельников Иван Романович}
+    \end{center}
+
+    \vfill
+
+    \footnotesize
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabularx}{\linewidth}{@{}p{5.8cm} >{\raggedleft\arraybackslash}X@{}}
+        Направление подготовки                & 09.03.04\newline Программная инженерия \\[0.8em]
+        Группа                                & ПРИб-241 \\[0.8em]
+        Руководитель                          & к.ф.-м.н., доц. каф. ИСКМ\newline Иванченко Г. С. \\[0.8em]
+        Ответственный за организацию практики & ст. преп. каф. ИСКМ\newline Кликунова Анна Юрьевна \\
+    \end{tabularx}
+\end{frame}
+
+% Слайд 2: Цель и задачи (без слова «актуальность»)
+\begin{frame}{Цель и задачи исследования}
+    \small
+    Цель: разработка и расчетное исследование алгоритмов глубокого обучения для классификации подстилающей поверхности по 13 спектральным диапазонам спутника Sentinel-2 на базе спектрально-пространственной сверточной нейронной сети.
+
+    \vspace{0.6em}
+    Задачи исследования:
+    \begin{enumerate}
+        \setlength{\itemsep}{0.25em}
+        \item Провести аналитический обзор литературы по методам нейросетевой классификации данных дистанционного зондирования Земли.
+        \item Исследовать спектральные характеристики 13 диапазонов сенсора Sentinel-2 на наборе EuroSAT Multispectral.
+        \item Спроектировать архитектуру Spectral-Spatial CNN с раздельной спектрально-пространственной фильтрацией и модулем внимания.
+        \item Разработать программный модуль предобработки, стандартизации и аугментации 13-канальных снимков.
+        \item Выполнить сравнительные расчеты и сформировать практические рекомендации по применению модели.
+    \end{enumerate}
+\end{frame}
+
+% Слайд 3: Каналы Sentinel-2 и данные
+\begin{frame}{Каналы Sentinel-2 и набор данных EuroSAT Multispectral}
+    \begin{center}
+        \includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{spectral_bands_profile_pres.pdf}
+    \end{center}
+    \vspace{-0.6em}
+    \footnotesize
+    Набор содержит \NumCountAll{} снимков 64$\times$64 пикселя в 13 каналах, 10 классов земного покрова. Выборка разделена на \NumCountTrain{} обучающих, \NumCountVal{} валидационных и \NumCountTest{} тестовых снимков. Каждая сеть обучена с зернами \NumSeedList{}, эпоха выбрана по валидации, показатели получены на тестовой части.
+
+    \vspace{0.3em}
+    \footnotesize
+    \textbf{Выводы:}
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item Каналы различаются разрешением 10, 20 и 60 м.
+        \item RGB использует три канала из 13.
+    \end{itemize}
+\end{frame}
+
+% Слайд 4: Архитектура
+\begin{frame}{Архитектура сети Spectral-Spatial CNN}
+    \begin{center}
+        \includegraphics[width=0.98\linewidth,height=0.46\textheight,keepaspectratio]{architecture_sscnn.pdf}
+    \end{center}
+    \vspace{-0.6em}
+    \footnotesize
+    Сеть раздельно обрабатывает спектральную и пространственную оси: модуль внимания взвешивает каналы, затем спектральная свертка сжимает их, после чего пространственные блоки извлекают признаки. Число параметров сети составляет \NumParamsSsFull{}, у трехмерной сверточной сети - \NumParamsCube{}.
+
+    \vspace{0.3em}
+    \footnotesize
+    \textbf{Выводы:}
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item Модуль внимания взвешивает каналы до спектральной свертки.
+        \item Сеть содержит \NumParamsSsFull{} параметров.
+    \end{itemize}
+\end{frame}
+
+% Слайд 5: Динамика обучения
+\begin{frame}{Динамика обучения моделей}
+    \begin{center}
+        \includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{training_curves_pres.pdf}
+    \end{center}
+    \vspace{-0.6em}
+    \footnotesize
+    На рисунке показаны кривые обучения моделей на одном зерне. Общее время обучения всех запусков составило \NumTotalTrainHours{} ч на устройстве \NumDevice{}.
+
+    \vspace{0.3em}
+    \footnotesize
+    \textbf{Выводы:}
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item Модели на RGB и 3D CNN сходятся медленнее остальных.
+        \item Модели на 13 каналах выходят на плато после 20-й эпохи.
+    \end{itemize}
+\end{frame}
+
+% Слайд 6: Общие итоги по моделям
+\begin{frame}{Точность моделей на тестовой выборке}
+    \small
+    \renewcommand{\arraystretch}{1.7}
+    \begin{center}
+    \begin{tabular}{|l|c|}
+        \hline
+        Модель & Точность, \% \\ \hline
+        Двумерная сеть, 3 канала RGB & \NumAccRgb \\ \hline
+        Двумерная сеть, 13 каналов & \NumAccStd \\ \hline
+        Трехмерная сверточная сеть, 13 каналов & \NumAccCube \\ \hline
+        SS-CNN без блока внимания & \NumAccSsNoAtt \\ \hline
+        SS-CNN с блоком внимания & \NumAccSsFull \\ \hline
+        Случайный лес, RGB / 13 каналов & \NumRfAccRgb{} / \NumRfAccAll \\ \hline
+    \end{tabular}
+    \end{center}
+
+    \vspace{0.8em}
+    \normalsize
+    Переход от RGB к 13 каналам при одной архитектуре дал для двумерной сети \NumDeltaRgbStd{} п.п., для SS-CNN \NumDeltaSsRgbSsFull{} п.п. Для случайного леса прирост составил \NumRfDelta{} п.п.
+
+    \vspace{0.4em}
+    Модель с блоком внимания и без него различаются на \NumDeltaSsNoAttSsFull{} п.п., т.е. различие внутри разброса по зернам.
+\end{frame}
+
+% Слайд 7: Матрицы ошибок
+\begin{frame}{Матрицы ошибок классификации}
+    \begin{center}
+        \includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{confusion_matrices_pres.pdf}
+    \end{center}
+    \vspace{-0.6em}
+    \footnotesize
+    На рисунке слева двумерная сеть на RGB, справа SS-CNN. У модели на RGB самая частая ошибка - класс <<\NumConfRgbTrue{}>>, принятый за класс <<\NumConfRgbPred{}>>: \NumConfRgbCount{} случаев. У SS-CNN самая частая ошибка - <<\NumConfSsFullTrue{}>> в <<\NumConfSsFullPred{}>>: \NumConfSsFullCount{} случаев.
+
+    \vspace{0.3em}
+    \footnotesize
+    \textbf{Выводы:}
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item У модели на RGB внедиагональных элементов больше, чем у SS-CNN.
+    \end{itemize}
+\end{frame}
+
+% Слайд 8: Веса внимания
+\begin{frame}{Веса модуля внимания по каналам}
+    \begin{center}
+        \includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{spectral_attention_weights_pres.pdf}
+    \end{center}
+    \vspace{-0.6em}
+    \footnotesize
+    Наибольший средний вес у канала \NumAttnTopOne{} (\NumAttnTopOneVal), наименьший у канала \NumAttnMinBand{} (\NumAttnMinVal). Размах весов составляет \NumAttnSpread{}. Различие точности SS-CNN с блоком внимания и без него равно \NumDeltaSsNoAttSsFull{} п.п.
+
+    \vspace{0.3em}
+    \footnotesize
+    \textbf{Выводы:}
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item Распределение весов близко к равномерному.
+        \item Блок внимания не дал прироста точности.
+    \end{itemize}
+\end{frame}
+
+% Слайд 9: Результаты по классам
+\begin{frame}{Качество по классам земного покрова}
+    \begin{center}
+        \includegraphics[width=\linewidth,height=0.46\textheight,keepaspectratio]{per_class_comparison_pres.pdf}
+    \end{center}
+    \vspace{-0.6em}
+    \footnotesize
+    Наибольшая F1-мера у класса <<\NumBestClass{}>> (\NumBestClassF\%), наименьшая у класса <<\NumWorstClass{}>> (\NumWorstClassF\%). Наибольший прирост при переходе от RGB дал класс <<\NumGainClass{}>>: с \NumGainClassFrom\% до \NumGainClassTo\%.
+
+    \vspace{0.3em}
+    \footnotesize
+    \textbf{Выводы:}
+    \begin{itemize}
+        \setlength{\itemsep}{0.1em}
+        \item Прирост F1-меры положителен у \NumClassGainCount{} классов из 10.
+        \item Заметнее всего он у классов, которые RGB различает хуже всего.
+    \end{itemize}
+\end{frame}
+
+% Слайд 10: Результаты, 1:1 с задачами слайда 2
+\begin{frame}{Результаты исследования}
+    \small
+    \begin{enumerate}
+        \setlength{\itemsep}{0.7em}
+        \item Рассмотрены подходы к классификации мультиспектральных снимков, выделены постановки с использованием RGB и всех каналов.
+        \item Описаны 13 каналов Sentinel-2 и их группы, рассчитаны средние значения яркости по каналам набора из \NumCountAll{} снимков.
+        \item Построена SS-CNN с раздельной фильтрацией и модулем внимания, \NumParamsSsFull{} параметров.
+        \item Реализован модуль загрузки, стандартизации и аугментации, обучение повторено с зернами \NumSeedList{}.
+        \item Точность на тесте: RGB \NumAccRgb\%, 13 каналов \NumAccStd\%, SS-CNN \NumAccSsFull\%. Оценка получена на случайном разбиении по фрагментам и может быть выше, чем на новых территориях.
+    \end{enumerate}
+\end{frame}
+
+\end{document}

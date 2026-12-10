@@ -1,0 +1,33 @@
+% needspace.sty
+% Reserve vertical space on page
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{needspace}[2003/02/18 v1.3c Reserve vertical space]
+
+\newcommand{\needspace}[1]{%
+  \begingroup
+  \setlength{\dimen@}{#1}%
+  \vskip\z@\@plus\dimen@
+  \penalty -100\vskip\z@\@plus -\dimen@
+  \vskip\dimen@
+  \penalty 9999%
+  \vskip -\dimen@
+  \vskip\z@skip
+  \endgroup}
+
+\newcommand{\Needspace}{\@ifstar{\@sNeedspace}{\@Needspace}}
+
+\newcommand{\@Needspace}[1]{%
+  \par
+  \dimen@ #1\relax
+  \dimen@i \pagegoal
+  \advance\dimen@i -\pagetotal
+  \ifdim \dimen@ >\dimen@i
+    \break
+  \fi}
+
+\newcommand{\@sNeedspace}[1]{%
+  \vfil
+  \penalty-100\vfilneg
+  \vskip #1\penalty9999\vskip -#1}
+
+\endinput

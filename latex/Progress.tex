@@ -1,0 +1,62 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage[left=3cm,right=1cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{longtable,array}
+\pagestyle{empty}
+\pagenumbering{gobble}
+\emergencystretch=2em
+
+\begin{document}
+\begin{center}
+{\bfseries Лист соответствия требованиям нормоконтроля}
+\end{center}
+
+\noindent ФИО студента \underline{Котельников Иван Романович}
+
+\vspace{3mm}
+\noindent Группа \underline{ПРИб-241}\quad Семестр \underline{пятый}
+
+\vspace{3mm}
+\noindent Вид практики \underline{производственная, научно-исследовательская работа}
+
+\vspace{5mm}
+\noindent Отметьте <<Да>> или <<Нет>>. <<Н/П>> ставится с согласия нормоконтролера только для неприменимых требований.
+
+\vspace{3mm}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{|>{\centering\arraybackslash}p{8mm}|>{\raggedright\arraybackslash}p{110mm}|>{\centering\arraybackslash}p{11mm}|>{\centering\arraybackslash}p{11mm}|>{\centering\arraybackslash}p{14mm}|}
+  \hline
+  N & Требование & Да & Нет & Н/П\\ \hline
+  \endfirsthead
+  \hline
+  N & Требование & Да & Нет & Н/П\\ \hline
+  \endhead
+  1 & Титульный лист соответствует приказу. ФИО студента приведено полностью, у руководителя и ответственного - фамилия и инициалы. & Да & &  \\ \hline
+  2 & Содержание соответствует структуре отчета. Названия нумерованных разделов содержат не менее 5 слов. & Да & &  \\ \hline
+  3 & В основной части нет абзацев из одного предложения, ручных выделений и списков. Список задач во введении допускается. & Да & &  \\ \hline
+  4 & Ключевые материалы приведены в основной части. Ссылки на рисунки, таблицы, формулы и приложения стоят до соответствующего объекта. & Да & &  \\ \hline
+  5 & Рисунки читаются на A4 без увеличения. Фон светлый, текст 14,4 pt, описание не короче 3 предложений. & Да & &  \\ \hline
+  6 & Скриншоты показывают нужную область. Графики, схемы и таблицы экспортированы. Для заимствованных рисунков указаны источник и страница. & Да & &  \\ \hline
+  7 & Листингов нет. Для разработанного кода указаны адрес Git-репозитория и тег или коммит. Доступ для проверки предоставлен. & Да & & \\ \hline
+  8 & Литература соответствует требованиям к составу. Записи процитированы, страницы указаны, изменения списка согласованы. & Да & &  \\ \hline
+  9 & Заключение занимает не менее 1 страницы без учета компетенций. Компетенции взяты из учебного плана и подтверждены результатами. & Да & &  \\ \hline
+  10 & Предоставлены материалы, подтверждающие цитирование источников. & & Нет &  \\ \hline
+  11 & Приложена справка о проверке в системе <<Антиплагиат>>. & & Нет &  \\ \hline
+\end{longtable}
+\endgroup
+
+\vspace{5mm}
+\noindent ФИО нормоконтролера \hrulefill
+
+\vspace{5mm}
+\noindent Подпись нормоконтролера \hrulefill
+
+\vspace{5mm}
+\noindent Дата <<\underline{\hspace{1cm}}>> \underline{\hspace{3.5cm}} 20\underline{\hspace{0.8cm}} г.
+
+\end{document}

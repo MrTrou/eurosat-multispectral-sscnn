@@ -1,0 +1,66 @@
+\usepackage[
+  a4paper, mag=1000,
+  left=3.0cm, right=1cm, top=2cm, bottom=2cm, headsep=0.7cm, footskip=1cm
+]{geometry}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx,epsfig}
+\usepackage{enumitem}
+\usepackage{xspace}
+\xspaceaddexceptions{»}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage{color}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\usepackage[citestyle=gost-numeric,style=gost-numeric,natbib=true,urldate=long,sorting=none,autolang=other,isbn=false]{biblatex}
+\usepackage{csquotes}
+\DefineBibliographyExtras{russian}{\protected\def\bibrangedash{\textendash\penalty\hyphenpenalty}}
+
+\pagestyle{footcenter}
+\chapterpagestyle{footcenter}
+\emergencystretch=5em
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\sloppy
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{4pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{4pt plus 2pt minus 2pt}
+\captionsetup{skip=4pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\graphicspath{{fig/}{../fig/}}
+\addbibresource{Bib.bib}
+\setlength{\bibitemsep}{0pt}
+\renewcommand*{\bibfont}{\small}
+
+\let\ncOldEnumerate\enumerate
+\let\endncOldEnumerate\endenumerate
+\let\ncOldItemize\itemize
+\let\endncOldItemize\enditemize
+
+\newenvironment{practiceTasks}
+  {\begin{ncOldEnumerate}[label=\arabic*)]}
+  {\end{ncOldEnumerate}}
+
+\newcommand{\tabsmall}{\renewcommand{\baselinestretch}{1}\normalsize\setlength{\tabcolsep}{4pt}\selectfont}
+
+\newcommand{\strictmodeon}{%
+  \renewenvironment{enumerate}
+    {\PackageError{normcontrol}{Нумерованные списки в основном тексте запрещены}{Для задач во введении используйте practiceTasks. В основной части перепишите фрагмент связным текстом.}}
+    {}%
+  \renewenvironment{itemize}
+    {\PackageError{normcontrol}{Маркированные списки в основном тексте запрещены}{Перепишите фрагмент связным текстом.}}
+    {}%
+  \renewcommand{\textbf}[1]{\PackageError{normcontrol}{Полужирное выделение в основном тексте запрещено}{Выделение оставлено только для заголовков.}##1}%
+  \renewcommand{\textit}[1]{\PackageError{normcontrol}{Курсивное выделение в основном тексте запрещено}{Перепишите текст без ручного выделения.}##1}%
+}

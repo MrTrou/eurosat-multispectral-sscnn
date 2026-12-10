@@ -1,0 +1,62 @@
+\documentclass[14pt,a4paper]{extarticle}
+\usepackage[left=3cm,right=1cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{enumitem}
+\pagestyle{empty}
+\pagenumbering{gobble}
+\linespread{1.5}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[enumerate]{nosep,leftmargin=*,labelindent=\parindent}
+
+\begin{document}
+\begin{center}
+Волгоградский государственный университет\\
+Кафедра информационных систем и компьютерного моделирования
+
+\medskip
+Лист задания по производственной практике,\\
+научно-исследовательской работе
+\end{center}
+
+Студент: Котельников Иван Романович.
+
+Группа: ПРИб-241.\quad Семестр: 5.
+
+Тема работы: <<Разработка и исследование методов интеллектуальной обработки мультиспектральных космических снимков>>.
+
+\medskip
+Цель практики
+
+Разработка и расчетное исследование алгоритмов глубокого обучения для классификации подстилающей поверхности по 13 спектральным диапазонам спутника Sentinel-2 на базе архитектуры спектрально-пространственной сверточной нейронной сети.
+
+\medskip
+Задачи практики
+
+\begin{enumerate}
+  \item Провести аналитический обзор научно-технической литературы по методам нейросетевой классификации данных ДЗЗ.
+  \item Исследовать спектральные характеристики 13 диапазонов сенсора Sentinel-2 на наборе данных EuroSAT Multispectral.
+  \item Спроектировать архитектуру Spectral-Spatial CNN с раздельной спектрально-пространственной фильтрацией и модулем внимания.
+  \item Разработать программный модуль предобработки, стандартизации и аугментации 13-канальных космических снимков.
+  \item Выполнить сравнительные вычислительные расчеты и сформировать практические рекомендации по применению модели.
+\end{enumerate}
+
+\medskip
+Исходный список литературы
+\begin{enumerate}
+  \item Helber P., Bischke B., Dengel A., Borth D. EuroSAT: a novel dataset and deep learning benchmark for land use and land cover classification // IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing. 2019. Vol. 12, no. 7. P. 2217-2226.
+  \item Drusch M. et al. Sentinel-2: ESA's optical high-resolution mission for GMES operational services // Remote Sensing of Environment. 2012. Vol. 120. P. 25-36.
+  \item Paoletti M. E., Haut J. M., Plaza J., Plaza A. Deep learning classifiers for hyperspectral imaging: a review // ISPRS Journal of Photogrammetry and Remote Sensing. 2019. Vol. 158. P. 279-317.
+  \item Hu J., Shen L., Albanie S., Sun G., Wu E. Squeeze-and-excitation networks // IEEE Transactions on Pattern Analysis and Machine Intelligence. 2020. Vol. 42, no. 8. P. 2011-2023.
+  \item Krizhevsky A., Sutskever I., Hinton G. E. ImageNet classification with deep convolutional neural networks // Advances in Neural Information Processing Systems. 2012. Vol. 25. P. 1097-1105.
+\end{enumerate}
+
+\medskip
+\noindent Ответственный за организацию практики
+\hfill\rule[-0.5ex]{35mm}{0.4pt}\quad\makebox[30mm][l]{Кликунова А.~Ю.}\par
+\bigskip
+\noindent Задание получил(а)
+\hfill\rule[-0.5ex]{35mm}{0.4pt}\quad\makebox[30mm][l]{Котельников И.~Р.}
+\end{document}
